@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "CoreVault – Used PC & Laptop Hardware",
+  "short_name": "CoreVault",
+  "description": "Power Your Build. Save More. Tested second-hand desktop and laptop hardware components in Pakistan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0B0D12",
+  "background_color": "#0B0D12",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

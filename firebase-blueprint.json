@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered customer profile with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authoritative marker document granting admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Hardware component category managed by admin.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "group": { "type": "string", "enum": ["desktop", "laptop"] },
+        "description": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "group", "description", "sortOrder", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Second-hand PC or laptop hardware component record.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "sku": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 160 },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "group": { "type": "string", "enum": ["desktop", "laptop"] },
+        "brand": { "type": "string", "maxLength": 100 },
+        "model": { "type": "string", "maxLength": 160 },
+        "modelNumber": { "type": "string", "maxLength": 120 },
+        "condition": { "type": "string", "enum": ["Like New", "Excellent", "Good", "Fair", "For Parts / Repair"] },
+        "testingStatus": { "type": "string", "enum": ["Fully Tested", "Tested with Limitations", "Untested"] },
+        "pricePkr": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "warranty": { "type": "string", "maxLength": 200 },
+        "returnEligible": { "type": "boolean" },
+        "compatibility": { "type": "string", "maxLength": 800 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "specs": { "type": "object" },
+        "images": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "featuredGroup": { "type": "string", "enum": ["none", "gpu", "cpu"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "aiAnalysisId": { "type": "string", "maxLength": 128 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 260 },
+        "keywords": { "type": "array" },
+        "salesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "sku",
+        "title",
+        "categorySlug",
+        "group",
+        "brand",
+        "model",
+        "condition",
+        "testingStatus",
+        "pricePkr",
+        "stockQuantity",
+        "warranty",
+        "returnEligible",
+        "description",
+        "images",
+        "featured",
+        "featuredGroup",
+        "status",
+        "salesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with isolated PII and status transitions.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "shippingAddress": { "type": "string", "maxLength": 400 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "awaiting_verification", "paid", "rejected", "refunded"] },
+        "paymentReference": { "type": "string", "maxLength": 100 },
+        "paymentSubmittedAt": { "type": "string", "format": "date-time" },
+        "paymentVerifiedBy": { "type": "string", "maxLength": 254 },
+        "paymentVerifiedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"] },
+        "subtotalPkr": { "type": "number" },
+        "shippingPkr": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "city",
+        "shippingAddress",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "subtotalPkr",
+        "shippingPkr",
+        "totalPkr",
+        "itemCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Single product line item belonging to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "unitPricePkr": { "type": "number" },
+        "quantity": { "type": "number" },
+        "lineTotalPkr": { "type": "number" }
+      },
+      "required": ["orderId", "productId", "title", "sku", "unitPricePkr", "quantity", "lineTotalPkr"]
+    },
+    "AiAnalysis": {
+      "title": "AiAnalysis",
+      "description": "Admin-only AI photo analysis, Pakistani market research, and draft listing workspace record.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["uploading", "analyzing", "identifying", "researching", "generating", "ready_for_review", "approved", "rejected", "failed"]
+        },
+        "uploadedImages": { "type": "array" },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["status", "uploadedImages", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin approval, AI recommendation, and inventory change audit log.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 60 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "actorUid", "actorEmail", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable store configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "whatsappDisplay": { "type": "string", "maxLength": 30 },
+        "whatsappDigits": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{8,16}$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 300 },
+        "shippingFlatPkr": { "type": "number" },
+        "freeShippingThresholdPkr": { "type": "number" },
+        "heroBannerText": { "type": "string", "maxLength": 180 },
+        "bannerEnabled": { "type": "boolean" },
+        "returnPolicy": { "type": "string", "maxLength": 3000 },
+        "bankTransferEnabled": { "type": "boolean" },
+        "bankName": { "type": "string", "maxLength": 100 },
+        "bankAccountTitle": { "type": "string", "maxLength": 120 },
+        "bankAccountNumber": { "type": "string", "maxLength": 60 },
+        "bankIban": { "type": "string", "maxLength": 60 },
+        "bankInstructions": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "whatsappDisplay", "whatsappDigits", "shippingFlatPkr", "freeShippingThresholdPkr", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Customer contact message readable only by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Customer profile documents (owner or admin read only)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role grant marker documents."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories managed by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Hardware catalog products; public can read published records only."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated to order owner or admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items under an order guarded by parent order ownership."
+    },
+    "/aiAnalyses/{jobId}": {
+      "schema": { "$ref": "#/entities/AiAnalysis" },
+      "description": "Admin-only AI photo analysis and draft listing workspace jobs."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit trail."
+    },
+    "/storeSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront configuration including WhatsApp number and shipping fees."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Submitted contact form messages readable only by admin."
+    }
+  }
+}

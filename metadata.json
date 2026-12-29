@@ -1,0 +1,6 @@
+{
+  "name": "CoreVault",
+  "description": "AI-powered second-hand PC and laptop hardware e-commerce platform for Pakistan. Power Your Build. Save More.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
